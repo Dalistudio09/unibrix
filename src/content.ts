@@ -1,29 +1,33 @@
+import type { Locale } from "@/i18n";
+
+export const locale: Locale = "ru";
+
 export const site = {
   name: "Unibrix",
-  domain: "Unibrix.ai",
+  domain: "unibrix.ai",
   url: "https://unibrix.ai",
-  title: "Unibrix — боты и Mini App для записи и продаж в Telegram",
+  title: "Unibrix — приложения, Telegram-боты и сайты для бизнеса",
   description:
-    "Запись к мастеру, магазин и заявки в Telegram для салонов, барберов, кондитеров и сервисов. Живые демо. Расчёт под ваш бюджет.",
+    "Студия цифровых решений для малого и среднего бизнеса. Мобильные приложения, Telegram-боты и Mini App, сайты. Алматы, Астана и удалённо. Запуск от 7 дней.",
   locale: "ru_KZ",
   ogImage: "/og.jpg",
 };
 
 export const contacts = {
-  instagram: {
-    label: "Instagram",
-    href: "https://www.instagram.com/unibrix.ai",
-    text: "@unibrix.ai",
-  },
-  telegramBot: {
-    label: "Telegram-бот",
-    href: "https://t.me/unibrixbot",
-    text: "@unibrixbot",
-  },
   telegram: {
     label: "Telegram",
     href: "https://t.me/unibrix",
     text: "@unibrix",
+  },
+  telegramBot: {
+    label: "Бот",
+    href: "https://t.me/unibrixbot",
+    text: "@unibrixbot",
+  },
+  miniApp: {
+    label: "Mini App",
+    href: "https://t.me/unibrixbot/app",
+    text: "Unibrix Mini App",
   },
   email: {
     label: "Email",
@@ -31,403 +35,313 @@ export const contacts = {
     text: "unibrix.ai@gmail.com",
   },
   phone: {
-    label: "Телефон / WhatsApp",
+    label: "WhatsApp",
     href: "https://wa.me/77787152517",
     text: "+7 778 715 25 17",
   },
+  instagram: {
+    label: "Instagram",
+    href: "https://www.instagram.com/unibrix.ai",
+    text: "@unibrix.ai",
+  },
 };
-
-/**
- * Акция. Чтобы выключить — enabled: false.
- * Плашка без сумм: «Сейчас скидка {percent}%. Осталось N дней.»
- */
-export const promo = {
-  enabled: true,
-  percent: 30,
-  endsAt: "2026-09-30T23:59:59+05:00",
-};
-
-export const analytics = {
-  gaId: "",
-  metrikaId: "",
-};
-
-export type CategoryId = "zapisi" | "magazin" | "anketa" | "arenda";
 
 export const nav = [
-  { label: "Запись", to: "/zapisi" as const },
-  { label: "Магазин", to: "/magazin" as const },
-  { label: "Анкета", to: "/anketa" as const },
-  { label: "Аренда", to: "/arenda" as const },
+  { label: "Приложения", to: "/apps" as const },
+  { label: "Telegram", to: "/telegram" as const },
+  { label: "Сайты", to: "/websites" as const },
+  { label: "Портфолио", to: "/portfolio" as const },
+  { label: "Контакты", to: "/contacts" as const },
 ];
 
 export const hero = {
-  title: "Готовые рабочие решения для бизнеса в Telegram",
-  subtitle: "Подберём решение под ваш бюджет",
-  primaryCta: "Смотреть демо",
-  secondaryCta: "Рассчитать",
-  note: "Запуск доступен небольшому бизнесу, не только сетям.",
+  title: "Приложения, Telegram-боты и сайты для вашего бизнеса",
+  subtitle: "Запускаем от 7 дней. Под ваш бюджет и задачи",
+  primaryCta: "Обсудить проект",
+  secondaryCta: "Попробовать демо",
 };
 
-export type Demo = {
-  slug: string;
-  category: CategoryId;
-  name: string;
-  line: string;
-  botUrl: string;
-  image: string;
-  imageAlt: string;
-  seoTitle: string;
-  seoDescription: string;
-  h1: string;
-  intro: string;
-  painTitle: string;
-  pain: string;
-  demoTitle: string;
-  demo: string;
-  cta: string;
-};
-
-export const demos: Demo[] = [
+export const services = [
   {
-    slug: "lumi",
-    category: "zapisi",
-    name: "Lumi",
-    line: "Студия красоты — запись к мастеру",
-    botUrl: "https://t.me/thelumibeautybot",
-    image: "/demos/lumi.webp",
-    imageAlt: "Интерьер студии красоты Lumi",
-    seoTitle: "Mini App для салона красоты — демо Lumi | Unibrix",
-    seoDescription:
-      "Запись к мастеру в Telegram вместо лички и таблиц. Откройте демо Lumi и посмотрите, как студия принимает клиентов без накладок.",
-    h1: "Запись к мастеру в Telegram — демо Lumi",
-    intro:
-      "Lumi — рабочий контур для студии: клиент выбирает услугу и время, мастер видит расписание, напоминания уходят сами.",
-    painTitle: "Что обычно ломается в студии",
-    pain: "Запись живёт в личке, WhatsApp и таблице. Клиент забывает, два человека претендуют на одно окно, мастер отвечает вместо того, чтобы работать. Администратор вечером сверяет чаты вручную.",
-    demoTitle: "Что показывает демо",
-    demo: "В боте Lumi клиент записывается к мастеру без переписки. Слот закрывается сразу, приходит напоминание. Вы видите живой сценарий — не презентацию.",
-    cta: "Открыть Lumi в Telegram",
+    id: "apps",
+    to: "/apps" as const,
+    title: "Мобильные приложения",
+    line: "Android и iOS: запись, доставка, лояльность и внутренние сервисы.",
   },
   {
-    slug: "forge",
-    category: "zapisi",
-    name: "Forge",
-    line: "Барбершоп — запись без накладок",
-    botUrl: "https://t.me/forgebarberbot",
-    image: "/demos/forge.webp",
-    imageAlt: "Кресло барбершопа Forge",
-    seoTitle: "Бот для барбершопа — демо Forge | Unibrix",
-    seoDescription:
-      "Запись в барбершоп через Telegram: слоты мастеров, статусы и напоминания. Откройте демо Forge.",
-    h1: "Бот для барбершопа — демо Forge",
-    intro:
-      "Forge закрывает запись в барбершопе: клиент пишет в один бот, мастер видит своё окно, «потерянных» записей почти не остаётся.",
-    painTitle: "Как запись тонет в чатах",
-    pain: "Клиенты пишут барберу в личку, в группу и на ресепшен. Расписание в блокноте или в голове. К вечеру два человека на одно кресло, а кто-то просто не приходит.",
-    demoTitle: "Что в демо Forge",
-    demo: "Один вход для записи, слоты по мастерам, статус визита и напоминание. Посмотрите, как барбершоп собирает загрузку без ручной сверки чатов.",
-    cta: "Открыть Forge в Telegram",
+    id: "telegram",
+    to: "/telegram" as const,
+    title: "Telegram-боты и Mini App",
+    line: "Запись, магазин, анкета и аренда — клиент остаётся в Telegram.",
   },
   {
-    slug: "dent",
-    category: "zapisi",
-    name: "Dent",
-    line: "Стоматология — запись на приём",
-    botUrl: "https://t.me/thedentbot",
-    image: "/demos/dent.webp",
-    imageAlt: "Кабинет стоматологии Dent",
-    seoTitle: "Telegram-бот для записи в стоматологию — демо Dent | Unibrix",
-    seoDescription:
-      "Пациент записывается в Telegram, клиника видит слоты и напоминания. Демо Dent для хозяина клиники.",
-    h1: "Запись в стоматологию — демо Dent",
-    intro:
-      "Dent — запись на приём в Telegram: пациент выбирает окно, клиника не держит очередь в мессенджерах.",
-    painTitle: "Где клиника теряет приёмы",
-    pain: "Администратор одновременно отвечает в WhatsApp, принимает звонки и ведёт карту. Пациент путает время, переносит в последний момент, а кресло простаивает.",
-    demoTitle: "Как выглядит Dent",
-    demo: "Пациент записывается сам, слот фиксируется, напоминание уходит заранее. Откройте бота и пройдите сценарий как хозяин клиники, не как пациент с улицы.",
-    cta: "Открыть Dent в Telegram",
-  },
-  {
-    slug: "bloom",
-    category: "magazin",
-    name: "Bloom",
-    line: "Цветы — витрина и заказ в Telegram",
-    botUrl: "https://t.me/bloomfloowersbot",
-    image: "/demos/bloom.webp",
-    imageAlt: "Букеты цветочного магазина Bloom",
-    seoTitle: "Магазин цветов в Telegram — демо Bloom | Unibrix",
-    seoDescription:
-      "Заказ букета в Telegram: витрина, корзина, статус. Демо Bloom для цветочного магазина.",
-    h1: "Цветочный магазин в Telegram — демо Bloom",
-    intro:
-      "Bloom показывает, как цветочный принимает заказы в Telegram: букет виден на витрине, заказ не теряется в директ.",
-    painTitle: "Почему директ не тянет сезон",
-    pain: "Фото букетов в ленте и в закреплённом сообщении. Клиент пишет «а этот есть?», менеджер уточняет наличие вручную. В праздники чат рвётся, заказы путаются.",
-    demoTitle: "Что делает Bloom",
-    demo: "Витрина, выбор состава, оформление заказа и статус. Посмотрите бота до того, как считать запуск под свой магазин.",
-    cta: "Открыть Bloom в Telegram",
-  },
-  {
-    slug: "aroma",
-    category: "magazin",
-    name: "Aroma",
-    line: "Парфюм — каталог и заказ без лички",
-    botUrl: "https://t.me/thearomashop_bot",
-    image: "/demos/aroma.webp",
-    imageAlt: "Флаконы парфюма Aroma",
-    seoTitle: "Магазин парфюма в Telegram — демо Aroma | Unibrix",
-    seoDescription:
-      "Каталог, корзина и статусы заказа в Telegram. Демо Aroma для розницы и распива.",
-    h1: "Парфюм в Telegram — демо Aroma",
-    intro:
-      "Aroma — магазин в Telegram для тех, кто продаёт парфюм из чата: каталог вместо закрепа, заказ со статусом вместо переписки.",
-    painTitle: "Где теряются заказы на распив",
-    pain: "Каталог в закреплённом сообщении, заказы в личку, остатки в голове. Клиент не знает, собран заказ или нет. Менеджер вечером восстанавливает переписку.",
-    demoTitle: "Как устроен Aroma",
-    demo: "Карточки, корзина, оформление и статусы. Откройте демо — это витрина, которую клиент может пройти сам, без менеджера на каждом шаге.",
-    cta: "Открыть Aroma в Telegram",
-  },
-  {
-    slug: "relax",
-    category: "anketa",
-    name: "Relax",
-    line: "Массаж — заявка с опросом",
-    botUrl: "https://t.me/therealmassagebot",
-    image: "/demos/relax.webp",
-    imageAlt: "Кабинет массажа Relax",
-    seoTitle: "CRM-бот для заявок на массаж — демо Relax | Unibrix",
-    seoDescription:
-      "Клиент проходит короткий опрос и оставляет заявку в Telegram. Демо Relax для массажных кабинетов.",
-    h1: "Заявка на массаж с опросом — демо Relax",
-    intro:
-      "Relax собирает заявку через анкету: тип массажа, ограничения, удобное время. Администратор получает готовую карточку, а не «сколько стоит?».",
-    painTitle: "Почему анкета важнее прайса в чате",
-    pain: "Клиент не знает, какой массаж ему нужен. Админ по кругу спрашивает противопоказания и длительность. Половина заявок обрывается на уточнениях.",
-    demoTitle: "Что в демо Relax",
-    demo: "Короткий опрос, заявка в одном потоке, уведомление администратору. Посмотрите, как кабинет квалифицирует клиента до звонка.",
-    cta: "Открыть Relax в Telegram",
-  },
-  {
-    slug: "saffron",
-    category: "anketa",
-    name: "Saffron",
-    line: "Торты на дату — заявка без переписки",
-    botUrl: "https://t.me/safroncakesbot",
-    image: "/demos/saffron.webp",
-    imageAlt: "Витрина тортов Saffron",
-    seoTitle: "Заказ тортов в Telegram — демо Saffron | Unibrix",
-    seoDescription:
-      "Клиент указывает дату, начинку и тираж в анкете. Демо Saffron для кондитера и пекарни.",
-    h1: "Заказ тортов в Telegram — демо Saffron",
-    intro:
-      "Saffron закрывает предзаказ торта: дата, начинка и повод собираются в анкете, кондитер не восстанавливает детали из десяти сообщений.",
-    painTitle: "Как заказы теряют дату",
-    pain: "Клиент пишет в WhatsApp «торт на субботу». Начинка уточняется через день, число гостей — ещё позже. Дата срывается, потому что детали жили в переписке.",
-    demoTitle: "Как выглядит Saffron",
-    demo: "Анкета под дату и состав, заявка уходит кондитеру целиком. Откройте бота, если принимаете торты под событие, а не с витрины «на сегодня».",
-    cta: "Открыть Saffron в Telegram",
-  },
-  {
-    slug: "riel",
-    category: "arenda",
-    name: "Riel",
-    line: "Квартиры и офисы — надолго и посуточно",
-    botUrl: "https://t.me/rieltyagencybot",
-    image: "/demos/riel.webp",
-    imageAlt: "Гостиная квартиры из витрины Riel",
-    seoTitle: "Бот аренды квартир и офисов в Telegram — демо Riel | Unibrix",
-    seoDescription:
-      "Подбор жилья и офисов в Telegram: надолго и посуточно. Демо Riel для агентства и собственника.",
-    h1: "Аренда квартир и офисов — демо Riel",
-    intro:
-      "Riel — витрина объектов в Telegram: клиент смотрит квартиры и офисы, пишет заявку, менеджер не пересылает одни и те же фото в десятый чат.",
-    painTitle: "Где агентство теряет объекты",
-    pain: "Фото в Excel, в канале и в личке риелтора. Клиент спрашивает «это ещё свободно?», актуальная база живёт у одного человека. Посуточно и длинная аренда путаются.",
-    demoTitle: "Что показывает Riel",
-    demo: "Объекты, фильтр под задачу, заявка на просмотр. Откройте демо, если сдаёте и надолго, и посуточно — и хотите один вход для клиента.",
-    cta: "Открыть Riel в Telegram",
+    id: "websites",
+    to: "/websites" as const,
+    title: "Сайты и интернет-магазины",
+    line: "Лендинг, корпоративный сайт или витрина с заказом.",
   },
 ];
 
-export const categories: Record<
-  CategoryId,
-  {
-    path: `/${CategoryId}`;
-    nav: string;
-    title: string;
-    seoTitle: string;
-    seoDescription: string;
-    h1: string;
-    intro: string;
-    h2: string;
-  }
-> = {
-  zapisi: {
-    path: "/zapisi",
-    nav: "Запись",
-    title: "Запись",
-    seoTitle: "Telegram-бот для записи — салоны, барбершопы, клиники | Unibrix",
-    seoDescription:
-      "Живые демо записи в Telegram: студия красоты Lumi, барбершоп Forge, стоматология Dent. Расчёт после демо, без прайса пакетов.",
-    h1: "Telegram-бот для записи",
-    intro:
-      "Клиент выбирает мастера и время сам. Вы смотрите расписание, а не переписку. Ниже — три рабочих демо, не макеты.",
-    h2: "Mini App для салона красоты и запись в сервисах",
-  },
-  magazin: {
-    path: "/magazin",
-    nav: "Магазин",
-    title: "Магазин",
-    seoTitle: "Магазин в Telegram — цветы и парфюм | Unibrix",
-    seoDescription:
-      "Витрина, корзина и статус заказа в Telegram. Демо Bloom и Aroma. Подберём контур под ваш каталог.",
-    h1: "Магазин в Telegram",
-    intro:
-      "Каталог и заказ остаются в одном чате. Клиент не пишет «есть ли в наличии?» под каждым фото.",
-    h2: "Витрина, которая продаёт без менеджера на каждом шаге",
-  },
-  anketa: {
-    path: "/anketa",
-    nav: "Анкета",
-    title: "Анкета",
-    seoTitle: "CRM-бот для заявок и анкет в Telegram | Unibrix",
-    seoDescription:
-      "Заявки с опросом: массаж Relax и торты на дату Saffron. Демо для хозяина сервиса, расчёт после просмотра.",
-    h1: "Анкета и заявки в Telegram",
-    intro:
-      "Клиент отвечает на нужные вопросы до звонка. Вы получаете заявку, а не обрывок переписки.",
-    h2: "CRM-бот для заявок — опрос, а не пустой «напишите нам»",
-  },
-  arenda: {
-    path: "/arenda",
-    nav: "Аренда",
-    title: "Аренда",
-    seoTitle: "Бот для аренды квартир и офисов в Telegram | Unibrix",
-    seoDescription:
-      "Демо Riel: квартиры и офисы, надолго и посуточно. Один вход для клиента, заявка на просмотр.",
-    h1: "Аренда в Telegram",
-    intro:
-      "Объекты в одном боте — надолго и посуточно. Клиент смотрит актуальные варианты, менеджер не пересылает архив фото.",
-    h2: "Квартиры и офисы в одном контуре",
-  },
+export const liveDemo = {
+  title: "Живое демо",
+  body: "Откройте Unibrix Mini App в Telegram и попробуйте готовые решения: запись, магазин, анкета, аренда.",
+  cta: "Открыть Mini App",
 };
 
-export const homeSections = {
-  demoEyebrow: "Живые демо",
-  demoTitle: "Откройте бота и пройдите сценарий",
-  demoBody:
-    "Четыре задачи — запись, магазин, анкета, аренда. В каждой карточке одно демо: фото, название, кнопка в Telegram.",
-  h2s: [
+export type ProductKind = "apps" | "telegram" | "sites";
+
+export const portfolioFilters: { id: "all" | ProductKind; label: string }[] = [
+  { id: "all", label: "Все" },
+  { id: "apps", label: "Приложения" },
+  { id: "telegram", label: "Telegram" },
+  { id: "sites", label: "Сайты" },
+];
+
+export const portfolio = [
+  {
+    slug: "lumi",
+    name: "Lumi",
+    niche: "Салон красоты",
+    kind: "telegram" as const,
+    kindLabel: "Telegram Mini App",
+    image: "/demos/lumi.webp",
+    alt: "Интерьер студии красоты",
+  },
+  {
+    slug: "forge",
+    name: "Forge",
+    niche: "Барбершоп",
+    kind: "telegram" as const,
+    kindLabel: "Telegram-бот",
+    image: "/demos/forge.webp",
+    alt: "Кресло барбершопа",
+  },
+  {
+    slug: "bloom",
+    name: "Bloom",
+    niche: "Цветочный магазин",
+    kind: "telegram" as const,
+    kindLabel: "Магазин в Telegram",
+    image: "/demos/bloom.webp",
+    alt: "Букеты",
+  },
+  {
+    slug: "riel",
+    name: "Riel",
+    niche: "Аренда квартир и офисов",
+    kind: "telegram" as const,
+    kindLabel: "Telegram Mini App",
+    image: "/demos/riel.webp",
+    alt: "Гостиная квартиры",
+  },
+  {
+    slug: "nova",
+    name: "Nova",
+    niche: "Доставка еды",
+    kind: "apps" as const,
+    kindLabel: "Приложение iOS и Android",
+    image: "/portfolio/nova.webp",
+    alt: "Экран приложения доставки на телефоне",
+  },
+  {
+    slug: "atelier",
+    name: "Atelier",
+    niche: "Студия услуг",
+    kind: "sites" as const,
+    kindLabel: "Корпоративный сайт",
+    image: "/portfolio/atelier.webp",
+    alt: "Сайт на экране ноутбука",
+  },
+];
+
+export const process = [
+  { title: "Заявка", body: "Пишете задачу и бюджет. Отвечаем в тот же день." },
+  { title: "Созвон и оценка", body: "Короткий разговор: что нужно клиенту и что не нужно." },
+  { title: "Прототип", body: "Экраны и сценарий до разработки, чтобы не гадать." },
+  { title: "Разработка", body: "Собираем продукт этапами. Видите прогресс, не отчёт." },
+  { title: "Запуск", body: "Публикуем, подключаем оплату и обучаем команду." },
+  { title: "Поддержка", body: "Правки, новые сценарии и сопровождение после запуска." },
+];
+
+export type Price = {
+  id: string;
+  title: string;
+  from: number;
+  monthly?: boolean;
+  group: "telegram" | "web" | "app" | "care";
+};
+
+export const prices: Price[] = [
+  { id: "bot-faq", title: "Telegram-бот (заявки, ответы на вопросы)", from: 40000, group: "telegram" },
+  { id: "bot-crm", title: "Telegram-бот с записью и CRM", from: 80000, group: "telegram" },
+  { id: "bot-shop", title: "Telegram-бот с оплатой или магазином", from: 120000, group: "telegram" },
+  { id: "miniapp", title: "Telegram Mini App", from: 200000, group: "telegram" },
+  { id: "landing", title: "Лендинг", from: 70000, group: "web" },
+  { id: "corporate", title: "Корпоративный сайт", from: 150000, group: "web" },
+  { id: "shop", title: "Интернет-магазин", from: 200000, group: "web" },
+  { id: "app", title: "Мобильное приложение iOS + Android", from: 400000, group: "app" },
+  { id: "app-pay", title: "Приложение с оплатой и админкой", from: 700000, group: "app" },
+  { id: "care", title: "Поддержка и сопровождение", from: 10000, monthly: true, group: "care" },
+];
+
+export const priceNotes = [
+  "Точную стоимость считаем после короткого созвона",
+  "Оплата этапами",
+];
+
+export function formatFrom(amount: number, monthly = false): string {
+  const n = new Intl.NumberFormat("ru-RU").format(amount);
+  return monthly ? `от ${n} ₸ в месяц` : `от ${n} ₸`;
+}
+
+export const why = [
+  { title: "Быстрый запуск", body: "Первый рабочий контур — от 7 дней, не квартал согласований." },
+  { title: "Работаем с малым бизнесом", body: "Говорим на языке салона, магазина и сервиса, не корпорации." },
+  { title: "Поддержка после запуска", body: "Не исчезаем в день сдачи. Сопровождение — отдельный понятный формат." },
+  { title: "Живые демо до оплаты", body: "Mini App можно открыть и пройти сценарий до договора." },
+];
+
+export const faq = {
+  title: "Частые вопросы",
+  items: [
     {
-      id: "bot-zapisi",
-      title: "Telegram-бот для записи",
-      body: "Салон, барбершоп, клиника: слот занимается в боте, напоминание уходит клиенту. Смотрите Lumi, Forge и Dent.",
+      q: "Какие сроки?",
+      a: "Простой бот или лендинг — от 7 дней. Mini App, магазин и приложение зависят от сценария: срок называем после созвона, не «когда-нибудь».",
     },
     {
-      id: "miniapp-salon",
-      title: "Mini App для салона красоты",
-      body: "Если кнопочного бота мало — экраны записи внутри Telegram. Демо Lumi как точка старта разговора, не как витрина для клиента с улицы.",
+      q: "Как устроена оплата?",
+      a: "Оплата этапами: старт, прототип, разработка, запуск. Не просим всю сумму вперёд.",
     },
     {
-      id: "bot-barber",
-      title: "бот для барбершопа",
-      body: "Forge — запись к барберу без накладок и без трёх чатов на одного мастера.",
+      q: "Кто владеет кодом?",
+      a: "После оплаты этапа код и доступы — ваши. Мы не держим продукт в заложниках.",
     },
     {
-      id: "torty",
-      title: "заказ тортов в Telegram",
-      body: "Saffron собирает дату и начинку в анкете. Кондитер видит заказ целиком.",
+      q: "Есть поддержка после запуска?",
+      a: "Да. Сопровождение — от 10 000 ₸ в месяц: правки, мониторинг и небольшие доработки.",
     },
     {
-      id: "crm-zayavki",
-      title: "CRM-бот для заявок",
-      body: "Relax и Saffron показывают заявку с опросом: квалификация до звонка администратора.",
+      q: "Чем Telegram лучше WhatsApp для записи?",
+      a: "WhatsApp остаётся перепиской. В Telegram клиент сам выбирает слот, видит статус и получает напоминание — без администратора в каждом чате. Mini App открывается внутри мессенджера, отдельное приложение ставить не нужно.",
     },
   ],
 };
 
 export const lead = {
-  eyebrow: "Расчёт",
-  title: "После демо напишите нишу — рассчитаем персонально.",
-  body: "Не высылаем общий прайс. Сначала смотрите живого бота, затем пишете нишу — считаем под ваш объём, а не «пакет с сайта».",
+  title: "Обсудить проект",
+  body: "Имя, контакт и задача. Ответим в Telegram или WhatsApp.",
   success: "Заявка принята",
   submit: "Отправить",
-  consent:
-    "Нажимая кнопку, вы соглашаетесь, что мы свяжемся с вами по указанным контактам.",
+  sending: "Отправка…",
+  consent: "Нажимая кнопку, вы соглашаетесь, что мы свяжемся по указанным контактам.",
+  fail: "Не удалось отправить. Напишите в Telegram",
   fields: {
     name: { label: "Имя", placeholder: "Как к вам обращаться" },
-    contact: {
-      label: "Telegram / телефон",
-      placeholder: "@username или +7 …",
-    },
-    niche: {
-      label: "Ниша",
-      placeholder: "Салон, барбершоп, цветы, торты, аренда…",
-    },
-    comment: {
-      label: "Комментарий",
-      placeholder: "Что хотите запустить и как сейчас принимаете заявки",
-    },
+    contact: { label: "Телефон или Telegram", placeholder: "+7 … или @username" },
+    project: { label: "Тип проекта" },
+    budget: { label: "Бюджет" },
+    comment: { label: "Комментарий", placeholder: "Что нужно запустить и как сейчас принимаете клиентов" },
   },
   errors: {
     name: "Укажите имя",
-    contact: "Укажите Telegram или телефон",
-    niche: "Укажите нишу",
+    contact: "Укажите телефон или Telegram",
+    project: "Выберите тип проекта",
+    budget: "Выберите бюджет",
   },
 };
 
-export const applyPage = {
-  seoTitle: "Рассчитать решение Unibrix — заявка после демо",
-  seoDescription:
-    "Напишите нишу после просмотра демо. Рассчитаем персонально, без сумм пакетов на сайте.",
-  h1: "Рассчитаем решение под ваш бюджет",
-  intro:
-    "После демо напишите нишу — рассчитаем персонально. Цена зависит от сценария, а не от кнопки «тариф».",
-};
-
-export const faq = {
-  eyebrow: "Вопросы",
-  title: "Коротко о запуске",
-  items: [
-    {
-      q: "Чем это отличается от WhatsApp?",
-      a: "WhatsApp остаётся перепиской: запись, заказ и статусы живут в чатах и в голове администратора. В Telegram мы ставим готовый контур — бот или Mini App, — где клиент проходит сценарий сам, а вы видите слоты, заказы и заявки в одном месте.",
-    },
-    {
-      q: "Нужно ли увольнять администратора?",
-      a: "Нет. Администратор перестаёт быть диспетчером чатов и занимается клиентами и залом. Бот забирает запись, витрину и первичную анкету — не человека.",
-    },
-    {
-      q: "Можно посмотреть демо?",
-      a: "Да. На сайте четыре блока с живыми ботами. Откройте нужный в Telegram, пройдите сценарий, затем напишите нишу — рассчитаем под вас.",
-    },
-    {
-      q: "Как считается цена?",
-      a: "Рассчитываем после демо. На сайте нет пакетов и сумм «от»: смотрите бота, описываете нишу и объём — считаем персонально.",
-    },
-  ],
-};
-
-export const categoryOrder: CategoryId[] = [
-  "zapisi",
-  "magazin",
-  "anketa",
-  "arenda",
+export const projectTypes = [
+  "Мобильное приложение",
+  "Telegram-бот",
+  "Telegram Mini App",
+  "Сайт",
+  "Интернет-магазин",
+  "Пока не уверен",
 ];
+
+export const budgets = [
+  "до 100 тыс ₸",
+  "100–300 тыс ₸",
+  "300–700 тыс ₸",
+  "больше 700 тыс ₸",
+];
+
+export const pages = {
+  apps: {
+    path: "/apps",
+    seoTitle: "Мобильные приложения iOS и Android для бизнеса | Unibrix",
+    seoDescription:
+      "Приложения для записи, доставки, лояльности и внутренних сервисов. От 400 000 ₸. Запуск под задачу малого бизнеса.",
+    h1: "Мобильные приложения для Android и iOS",
+    intro:
+      "Когда клиенту нужен свой экран: запись, доставка, бонусы или кабинет сотрудника. Делаем оба магазина приложений, не «только Android потом».",
+    includesTitle: "Что входит",
+    includes: [
+      "Запись к мастеру или на услугу",
+      "Доставка и статусы заказа",
+      "Программа лояльности",
+      "Внутренние сервисы для команды",
+    ],
+    stepsTitle: "Этапы",
+    priceIds: ["app", "app-pay"],
+  },
+  telegram: {
+    path: "/telegram",
+    seoTitle: "Telegram-боты и Mini App для бизнеса | Unibrix",
+    seoDescription:
+      "Запись, магазин, анкеты и аренда в Telegram. Бот от 40 000 ₸, Mini App от 200 000 ₸. Живое демо до оплаты.",
+    h1: "Telegram-боты и Mini App",
+    intro:
+      "Клиент не ставит новое приложение. Он пишет боту или открывает Mini App: запись, витрина, анкета или объекты аренды.",
+    includesTitle: "Сценарии",
+    includes: ["Запись", "Магазин", "Анкеты и CRM", "Аренда"],
+    stepsTitle: "Как идём",
+    priceIds: ["bot-faq", "bot-crm", "bot-shop", "miniapp"],
+  },
+  websites: {
+    path: "/websites",
+    seoTitle: "Сайты и интернет-магазины для бизнеса | Unibrix",
+    seoDescription:
+      "Лендинг от 70 000 ₸, корпоративный сайт от 150 000 ₸, интернет-магазин от 200 000 ₸. Алматы, Астана, удалённо.",
+    h1: "Сайты и интернет-магазины",
+    intro:
+      "Страница, которая объясняет услугу, или магазин, где заказ не теряется в директ. Без конструктора «на коленке» и без годового проекта.",
+    includesTitle: "Что входит",
+    includes: [
+      "Лендинг под одну услугу",
+      "Корпоративный сайт с разделами",
+      "Интернет-магазин: каталог, корзина, заказ",
+    ],
+    stepsTitle: "Этапы",
+    priceIds: ["landing", "corporate", "shop"],
+  },
+  portfolio: {
+    path: "/portfolio",
+    seoTitle: "Портфолио Unibrix — приложения, боты и сайты",
+    seoDescription:
+      "Примеры продуктов для салонов, магазинов, доставки и аренды. Фильтр по типу: приложения, Telegram, сайты.",
+    h1: "Портфолио",
+    intro: "Шесть запусков. Фильтр по типу продукта — без лишних историй.",
+  },
+  contacts: {
+    path: "/contacts",
+    seoTitle: "Контакты Unibrix — Алматы, Астана, удалённо",
+    seoDescription:
+      "Telegram @unibrix, WhatsApp +7 778 715 25 17, unibrix.ai@gmail.com, Instagram @unibrix.ai. Заявка на проект.",
+    h1: "Контакты",
+    intro: "Казахстан: Алматы и Астана. Работаем и удалённо.",
+  },
+};
 
 export const footer = {
   blurb:
-    "Готовые боты и Mini App для записи, магазина, заявок и аренды в Telegram. Сначала демо, затем расчёт.",
-  geo: "Казахстан. Работаем с командами в Алматы и Астане — и с теми, кто ведёт бизнес удалённо.",
-  rights: "© 2026 Unibrix.ai",
+    "Студия цифровых решений для малого и среднего бизнеса. От идеи до запуска и поддержки.",
+  geo: "Казахстан. Алматы, Астана — и удалённо.",
+  rights: "© 2026 Unibrix",
 };
 
-export function demosByCategory(id: CategoryId): Demo[] {
-  return demos.filter((d) => d.category === id);
-}
-
-export function demoBySlug(slug: string): Demo | undefined {
-  return demos.find((d) => d.slug === slug);
-}
+/** Empty until IDs are set in this file. Scripts render only when filled. */
+export const analytics = {
+  gaId: "",
+  metrikaId: "",
+};

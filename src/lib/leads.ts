@@ -1,7 +1,8 @@
 export type Lead = {
   name: string;
   contact: string;
-  niche: string;
+  projectType: string;
+  budget: string;
   comment: string;
   createdAt: string;
 };
@@ -16,7 +17,7 @@ export function saveLead(lead: Omit<Lead, "createdAt">): Lead {
     list.push(entry);
     localStorage.setItem(KEY, JSON.stringify(list));
   } catch {
-    // storage may be unavailable in private mode — the UI still confirms
+    // private mode — UI still confirms
   }
   return entry;
 }

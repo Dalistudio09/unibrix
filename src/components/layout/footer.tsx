@@ -6,81 +6,57 @@ import {
   IconTelegram,
   IconWhatsApp,
 } from "@/components/brand/social-icons";
-import { contacts, footer, nav, site } from "@/content";
+import { contacts, footer, nav } from "@/content";
 
-const contactItems = [
-  { ...contacts.instagram, icon: IconInstagram },
-  { ...contacts.telegramBot, icon: IconTelegram },
+const items = [
   { ...contacts.telegram, icon: IconTelegram },
-  { ...contacts.email, icon: IconMail },
   { ...contacts.phone, icon: IconWhatsApp },
+  { ...contacts.email, icon: IconMail },
+  { ...contacts.instagram, icon: IconInstagram },
 ];
 
 export function Footer() {
   return (
-    <footer className="bg-navy text-on-navy">
-      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 lg:grid-cols-12 lg:gap-12">
-        <div className="min-w-0 lg:col-span-5">
+    <footer className="border-t border-line bg-paper">
+      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 lg:grid-cols-12">
+        <div className="lg:col-span-5">
           <Logo tone="on-dark" />
-          <p className="mt-4 max-w-sm text-sm leading-relaxed text-on-navy-muted">
-            {footer.blurb}
-          </p>
-          <p className="mt-4 max-w-sm text-sm leading-relaxed text-on-navy-muted">
-            {footer.geo}
-          </p>
-          <p className="mt-6 text-sm text-on-navy-muted">{site.domain}</p>
+          <p className="mt-4 max-w-sm text-sm leading-relaxed text-ink-muted">{footer.blurb}</p>
+          <p className="mt-3 max-w-sm text-sm text-ink-muted">{footer.geo}</p>
         </div>
-
-        <div className="min-w-0 lg:col-span-3">
-          <p className="text-sm font-semibold text-on-navy">Разделы</p>
-          <ul className="mt-4 space-y-1">
+        <div className="lg:col-span-3">
+          <p className="text-sm font-semibold text-ink">Разделы</p>
+          <ul className="mt-3 space-y-1">
             {nav.map((item) => (
               <li key={item.to}>
-                <Link
-                  to={item.to}
-                  className="inline-flex min-h-10 items-center text-sm text-on-navy-muted transition-colors duration-150 hover:text-on-navy"
-                >
+                <Link to={item.to} className="inline-flex min-h-10 items-center text-sm text-ink-muted hover:text-ink">
                   {item.label}
                 </Link>
               </li>
             ))}
-            <li>
-              <Link
-                to="/zayavka"
-                className="inline-flex min-h-10 items-center text-sm text-on-navy-muted transition-colors duration-150 hover:text-on-navy"
-              >
-                Рассчитать
-              </Link>
-            </li>
           </ul>
         </div>
-
-        <div className="min-w-0 lg:col-span-4">
-          <p className="text-sm font-semibold text-on-navy">Контакты</p>
-          <ul className="mt-4 space-y-1">
-            {contactItems.map((item) => (
+        <div className="lg:col-span-4">
+          <p className="text-sm font-semibold text-ink">Контакты</p>
+          <ul className="mt-3 space-y-1">
+            {items.map((item) => (
               <li key={item.href}>
                 <a
                   href={item.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="group flex min-h-10 min-w-0 items-center gap-3 text-sm text-on-navy-muted transition-colors duration-150 hover:text-on-navy"
+                  className="flex min-h-10 items-center gap-3 text-sm text-ink-muted hover:text-ink"
                 >
                   <item.icon className="size-4 shrink-0 text-brand" />
-                  <span className="min-w-0 truncate">
-                    <span className="text-on-navy-muted">{item.label}: </span>
-                    <span className="text-on-navy">{item.text}</span>
-                  </span>
+                  <span className="truncate">{item.text}</span>
                 </a>
               </li>
             ))}
           </ul>
         </div>
       </div>
-      <div className="border-t border-navy-elevated">
-        <div className="mx-auto flex max-w-6xl px-4 py-5 sm:px-6">
-          <p className="text-xs text-on-navy-muted">{footer.rights}</p>
-        </div>
+      <div className="border-t border-line">
+        <p className="mx-auto max-w-6xl px-4 py-5 text-xs text-ink-subtle sm:px-6">{footer.rights}</p>
       </div>
     </footer>
   );

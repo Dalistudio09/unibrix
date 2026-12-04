@@ -10,154 +10,91 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as AnketaRouteImport } from './routes/anketa'
-import { Route as ApplyRouteImport } from './routes/apply'
-import { Route as ArendaRouteImport } from './routes/arenda'
-import { Route as CasesRouteImport } from './routes/cases'
-import { Route as MagazinRouteImport } from './routes/magazin'
-import { Route as SolutionsRouteImport } from './routes/solutions'
-import { Route as ZapisiRouteImport } from './routes/zapisi'
-import { Route as ZayavkaRouteImport } from './routes/zayavka'
-import { Route as DemoSlugRouteImport } from './routes/demo.$slug'
+import { Route as AppsRouteImport } from './routes/apps'
+import { Route as ContactsRouteImport } from './routes/contacts'
+import { Route as PortfolioRouteImport } from './routes/portfolio'
+import { Route as TelegramRouteImport } from './routes/telegram'
+import { Route as WebsitesRouteImport } from './routes/websites'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AnketaRoute = AnketaRouteImport.update({
-  id: '/anketa',
-  path: '/anketa',
+const AppsRoute = AppsRouteImport.update({
+  id: '/apps',
+  path: '/apps',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApplyRoute = ApplyRouteImport.update({
-  id: '/apply',
-  path: '/apply',
+const ContactsRoute = ContactsRouteImport.update({
+  id: '/contacts',
+  path: '/contacts',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ArendaRoute = ArendaRouteImport.update({
-  id: '/arenda',
-  path: '/arenda',
+const PortfolioRoute = PortfolioRouteImport.update({
+  id: '/portfolio',
+  path: '/portfolio',
   getParentRoute: () => rootRouteImport,
 } as any)
-const CasesRoute = CasesRouteImport.update({
-  id: '/cases',
-  path: '/cases',
+const TelegramRoute = TelegramRouteImport.update({
+  id: '/telegram',
+  path: '/telegram',
   getParentRoute: () => rootRouteImport,
 } as any)
-const MagazinRoute = MagazinRouteImport.update({
-  id: '/magazin',
-  path: '/magazin',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SolutionsRoute = SolutionsRouteImport.update({
-  id: '/solutions',
-  path: '/solutions',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ZapisiRoute = ZapisiRouteImport.update({
-  id: '/zapisi',
-  path: '/zapisi',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ZayavkaRoute = ZayavkaRouteImport.update({
-  id: '/zayavka',
-  path: '/zayavka',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DemoSlugRoute = DemoSlugRouteImport.update({
-  id: '/demo/$slug',
-  path: '/demo/$slug',
+const WebsitesRoute = WebsitesRouteImport.update({
+  id: '/websites',
+  path: '/websites',
   getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/anketa': typeof AnketaRoute
-  '/apply': typeof ApplyRoute
-  '/arenda': typeof ArendaRoute
-  '/cases': typeof CasesRoute
-  '/magazin': typeof MagazinRoute
-  '/solutions': typeof SolutionsRoute
-  '/zapisi': typeof ZapisiRoute
-  '/zayavka': typeof ZayavkaRoute
-  '/demo/$slug': typeof DemoSlugRoute
+  '/apps': typeof AppsRoute
+  '/contacts': typeof ContactsRoute
+  '/portfolio': typeof PortfolioRoute
+  '/telegram': typeof TelegramRoute
+  '/websites': typeof WebsitesRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/anketa': typeof AnketaRoute
-  '/apply': typeof ApplyRoute
-  '/arenda': typeof ArendaRoute
-  '/cases': typeof CasesRoute
-  '/magazin': typeof MagazinRoute
-  '/solutions': typeof SolutionsRoute
-  '/zapisi': typeof ZapisiRoute
-  '/zayavka': typeof ZayavkaRoute
-  '/demo/$slug': typeof DemoSlugRoute
+  '/apps': typeof AppsRoute
+  '/contacts': typeof ContactsRoute
+  '/portfolio': typeof PortfolioRoute
+  '/telegram': typeof TelegramRoute
+  '/websites': typeof WebsitesRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/anketa': typeof AnketaRoute
-  '/apply': typeof ApplyRoute
-  '/arenda': typeof ArendaRoute
-  '/cases': typeof CasesRoute
-  '/magazin': typeof MagazinRoute
-  '/solutions': typeof SolutionsRoute
-  '/zapisi': typeof ZapisiRoute
-  '/zayavka': typeof ZayavkaRoute
-  '/demo/$slug': typeof DemoSlugRoute
+  '/apps': typeof AppsRoute
+  '/contacts': typeof ContactsRoute
+  '/portfolio': typeof PortfolioRoute
+  '/telegram': typeof TelegramRoute
+  '/websites': typeof WebsitesRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    | '/'
-    | '/anketa'
-    | '/apply'
-    | '/arenda'
-    | '/cases'
-    | '/magazin'
-    | '/solutions'
-    | '/zapisi'
-    | '/zayavka'
-    | '/demo/$slug'
+    '/' | '/apps' | '/contacts' | '/portfolio' | '/telegram' | '/websites'
   fileRoutesByTo: FileRoutesByTo
-  to:
-    | '/'
-    | '/anketa'
-    | '/apply'
-    | '/arenda'
-    | '/cases'
-    | '/magazin'
-    | '/solutions'
-    | '/zapisi'
-    | '/zayavka'
-    | '/demo/$slug'
+  to: '/' | '/apps' | '/contacts' | '/portfolio' | '/telegram' | '/websites'
   id:
     | '__root__'
     | '/'
-    | '/anketa'
-    | '/apply'
-    | '/arenda'
-    | '/cases'
-    | '/magazin'
-    | '/solutions'
-    | '/zapisi'
-    | '/zayavka'
-    | '/demo/$slug'
+    | '/apps'
+    | '/contacts'
+    | '/portfolio'
+    | '/telegram'
+    | '/websites'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  AnketaRoute: typeof AnketaRoute
-  ApplyRoute: typeof ApplyRoute
-  ArendaRoute: typeof ArendaRoute
-  CasesRoute: typeof CasesRoute
-  MagazinRoute: typeof MagazinRoute
-  SolutionsRoute: typeof SolutionsRoute
-  ZapisiRoute: typeof ZapisiRoute
-  ZayavkaRoute: typeof ZayavkaRoute
-  DemoSlugRoute: typeof DemoSlugRoute
+  AppsRoute: typeof AppsRoute
+  ContactsRoute: typeof ContactsRoute
+  PortfolioRoute: typeof PortfolioRoute
+  TelegramRoute: typeof TelegramRoute
+  WebsitesRoute: typeof WebsitesRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -169,67 +106,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/anketa': {
-      id: '/anketa'
-      path: '/anketa'
-      fullPath: '/anketa'
-      preLoaderRoute: typeof AnketaRouteImport
+    '/apps': {
+      id: '/apps'
+      path: '/apps'
+      fullPath: '/apps'
+      preLoaderRoute: typeof AppsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/apply': {
-      id: '/apply'
-      path: '/apply'
-      fullPath: '/apply'
-      preLoaderRoute: typeof ApplyRouteImport
+    '/contacts': {
+      id: '/contacts'
+      path: '/contacts'
+      fullPath: '/contacts'
+      preLoaderRoute: typeof ContactsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/arenda': {
-      id: '/arenda'
-      path: '/arenda'
-      fullPath: '/arenda'
-      preLoaderRoute: typeof ArendaRouteImport
+    '/portfolio': {
+      id: '/portfolio'
+      path: '/portfolio'
+      fullPath: '/portfolio'
+      preLoaderRoute: typeof PortfolioRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/cases': {
-      id: '/cases'
-      path: '/cases'
-      fullPath: '/cases'
-      preLoaderRoute: typeof CasesRouteImport
+    '/telegram': {
+      id: '/telegram'
+      path: '/telegram'
+      fullPath: '/telegram'
+      preLoaderRoute: typeof TelegramRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/magazin': {
-      id: '/magazin'
-      path: '/magazin'
-      fullPath: '/magazin'
-      preLoaderRoute: typeof MagazinRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/solutions': {
-      id: '/solutions'
-      path: '/solutions'
-      fullPath: '/solutions'
-      preLoaderRoute: typeof SolutionsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/zapisi': {
-      id: '/zapisi'
-      path: '/zapisi'
-      fullPath: '/zapisi'
-      preLoaderRoute: typeof ZapisiRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/zayavka': {
-      id: '/zayavka'
-      path: '/zayavka'
-      fullPath: '/zayavka'
-      preLoaderRoute: typeof ZayavkaRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/demo/$slug': {
-      id: '/demo/$slug'
-      path: '/demo/$slug'
-      fullPath: '/demo/$slug'
-      preLoaderRoute: typeof DemoSlugRouteImport
+    '/websites': {
+      id: '/websites'
+      path: '/websites'
+      fullPath: '/websites'
+      preLoaderRoute: typeof WebsitesRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -237,15 +146,11 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  AnketaRoute: AnketaRoute,
-  ApplyRoute: ApplyRoute,
-  ArendaRoute: ArendaRoute,
-  CasesRoute: CasesRoute,
-  MagazinRoute: MagazinRoute,
-  SolutionsRoute: SolutionsRoute,
-  ZapisiRoute: ZapisiRoute,
-  ZayavkaRoute: ZayavkaRoute,
-  DemoSlugRoute: DemoSlugRoute,
+  AppsRoute: AppsRoute,
+  ContactsRoute: ContactsRoute,
+  PortfolioRoute: PortfolioRoute,
+  TelegramRoute: TelegramRoute,
+  WebsitesRoute: WebsitesRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

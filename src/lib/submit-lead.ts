@@ -3,7 +3,8 @@ import { createServerFn } from "@tanstack/react-start";
 export type LeadPayload = {
   name: string;
   contact: string;
-  niche: string;
+  projectType: string;
+  budget: string;
   comment: string;
 };
 
@@ -18,21 +19,25 @@ export const submitLead = createServerFn({ method: "POST" })
   .validator((input: LeadPayload) => {
     const name = clean(input.name, 80);
     const contact = clean(input.contact, 80);
-    const niche = clean(input.niche, 120);
+    const projectType = clean(input.projectType, 80);
+    const budget = clean(input.budget, 40);
     const comment = clean(input.comment, 1000);
     if (name.length < 2) throw new Error("name");
     if (contact.length < 3) throw new Error("contact");
-    if (niche.length < 2) throw new Error("niche");
-    return { name, contact, niche, comment };
+    if (projectType.length < 2) throw new Error("project");
+    if (budget.length < 2) throw new Error("budget");
+    return { name, contact, projectType, budget, comment };
   })
   .handler(async ({ data }) => {
     const token = process.env.TELEGRAM_BOT_TOKEN?.trim();
-    const chatId = process.env.ADMIN_TELEGRAM_ID?.trim();
+    const chatId = (
+      process.env.TELEGRAM_CHAT_ID ||
+      process.env.ADMIN_TELEGRAM_ID ||
+      ""
+    ).trim();
 
     if (!token || !chatId) {
-      console.error(
-        "[lead] TELEGRAM_BOT_TOKEN or ADMIN_TELEGRAM_ID is not set",
-      );
+      console.error("[lead] TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID is not set");
       return { ok: true, delivered: false };
     }
 
@@ -41,7 +46,8 @@ export const submitLead = createServerFn({ method: "POST" })
       "",
       `Имя: ${data.name}`,
       `Контакт: ${data.contact}`,
-      `Ниша: ${data.niche}`,
+      `Тип: ${data.projectType}`,
+      `Бюджет: ${data.budget}`,
       data.comment ? `Комментарий: ${data.comment}` : "Комментарий: —",
     ].join("\n");
 

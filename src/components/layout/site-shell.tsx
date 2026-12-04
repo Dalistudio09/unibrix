@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
+import { FloatDock } from "@/components/layout/float-dock";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
-import { PromoBanner } from "@/components/promo/countdown";
 
 export function SiteShell({ children }: { children: ReactNode }) {
   return (
@@ -12,14 +12,12 @@ export function SiteShell({ children }: { children: ReactNode }) {
       >
         К содержанию
       </a>
-      <div className="sticky top-0 z-50">
-        <PromoBanner />
-        <Header />
-      </div>
+      <Header />
       <div id="content" className="flex-1">
         {children}
       </div>
       <Footer />
+      <FloatDock />
     </div>
   );
 }
