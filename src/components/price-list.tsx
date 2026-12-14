@@ -12,10 +12,10 @@ export function PriceList({ ids }: { ids?: string[] }) {
       {items.map((item) => (
         <li
           key={item.id}
-          className="flex min-w-0 items-start justify-between gap-4 rounded-xl border border-line bg-paper-elevated p-4"
+          className="flex min-w-0 items-start justify-between gap-4 rounded-2xl border border-line bg-paper-elevated p-4 max-md:pr-16"
         >
           <span className="min-w-0 text-sm leading-snug text-ink">{item.title}</span>
-          <span className="shrink-0 text-sm font-semibold text-brand">
+          <span className="shrink-0 font-mono text-[13px] font-medium text-brand">
             {formatFrom(item.from, item.monthly)}
           </span>
         </li>

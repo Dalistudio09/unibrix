@@ -23,7 +23,7 @@ export function Header() {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-paper/90 backdrop-blur-md">
+    <header className="site-header sticky top-0 z-40 border-b border-line backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
         <Logo tone="on-dark" />
         <nav className="hidden items-center gap-1 lg:flex" aria-label="Основное">
@@ -40,7 +40,9 @@ export function Header() {
         </nav>
         <div className="flex items-center gap-2">
           <Button asChild size="sm" className="hidden sm:inline-flex">
-            <Link to="/contacts">Обсудить проект</Link>
+            <Link to="/" hash="zayavka">
+              Обсудить проект
+            </Link>
           </Button>
           <button
             type="button"
@@ -66,7 +68,7 @@ export function Header() {
             </Link>
           ))}
           <Button asChild className="mt-2">
-            <Link to="/contacts" onClick={() => setOpen(false)}>
+            <Link to="/" hash="zayavka" onClick={() => setOpen(false)}>
               Обсудить проект
             </Link>
           </Button>

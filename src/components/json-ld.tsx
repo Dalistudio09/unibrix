@@ -22,7 +22,7 @@ export function OrganizationJsonLd() {
             url: site.url,
             email: contacts.email.text,
             telephone: contacts.phone.text,
-            logo: `${site.url}/brand/mark.png`,
+            logo: `${site.url}/brand/mark-by.png`,
             address: {
               "@type": "PostalAddress",
               addressCountry: "KZ",

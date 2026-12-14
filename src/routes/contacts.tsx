@@ -29,9 +29,10 @@ export const Route = createFileRoute("/contacts")({
 function ContactsPage() {
   return (
     <main>
-      <section className="mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 sm:py-24 lg:grid-cols-2">
+      <section id="hero" className="band">
+        <div className="mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 md:py-24 lg:grid-cols-2">
         <div>
-          <h1 className="font-display text-4xl font-semibold leading-tight sm:text-6xl">{pages.contacts.h1}</h1>
+          <h1 className="display-h1">{pages.contacts.h1}</h1>
           <p className="mt-5 text-lg text-ink-muted">{pages.contacts.intro}</p>
           <ul className="mt-8 grid gap-3">
             {rows.map((item) => (
@@ -44,7 +45,7 @@ function ContactsPage() {
                 >
                   <item.icon className="size-5 text-brand" />
                   <span>
-                    <span className="block text-xs text-ink-muted">{item.label}</span>
+                    <span className="block text-[13px] text-ink-muted">{item.label}</span>
                     <span className="font-medium">{item.text}</span>
                   </span>
                 </a>
@@ -52,9 +53,10 @@ function ContactsPage() {
             ))}
           </ul>
         </div>
-        <div id="zayavka">
-          <h2 className="mb-4 font-display text-3xl font-semibold">Заявка</h2>
+        <div id="zayavka" className="scroll-mt-24">
+          <h2 className="mb-4 font-display text-[30px] font-bold">Заявка</h2>
           <LeadForm />
+        </div>
         </div>
       </section>
     </main>
