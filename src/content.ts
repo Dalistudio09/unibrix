@@ -54,9 +54,17 @@ export const nav = [
   { label: "Контакты", to: "/contacts" as const },
 ];
 
+export const heroLines = [
+  "Приложения Play Market / App Store",
+  "Telegram боты и mini app",
+  "Сайты личного бренда и компании",
+  "Интернет магазин со связкой 1С",
+  "Настройка рекламной кампании",
+] as const;
+
 export const hero = {
-  title: "Приложения, Telegram-боты и сайты для вашего бизнеса",
-  subtitle: "Запускаем от 7 дней. Под ваш бюджет и задачи",
+  title: heroLines.join(". "),
+  subtitle: "Запуск от 7 дней. Найдём решение под ваш бюджет и задачи.",
   primaryCta: "Обсудить проект",
   secondaryCta: "Попробовать демо",
 };

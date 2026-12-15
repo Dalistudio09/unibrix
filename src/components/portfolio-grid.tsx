@@ -21,11 +21,11 @@ function WorkMedia({ item }: { item: Work }) {
 
   if (item.media === "cutout") {
     return (
-      <div className="relative h-[300px] overflow-hidden sm:h-[360px]">
+      <div className="work-media flex items-center justify-center px-4 py-5 sm:px-5">
         <img
           {...common}
-          sizes="(min-width: 1024px) 380px, 92vw"
-          className="device-cast absolute top-6 left-1/2 w-[108%] max-w-none -translate-x-1/2 transition-transform duration-300 group-hover:-translate-y-1.5"
+          sizes="(min-width: 1024px) 340px, 88vw"
+          className="device-cast max-h-full max-w-full object-contain transition-transform duration-300 group-hover:-translate-y-1"
         />
       </div>
     );
@@ -33,25 +33,25 @@ function WorkMedia({ item }: { item: Work }) {
 
   if (item.media === "cover") {
     return (
-      <div className="relative aspect-[16/10] overflow-hidden bg-[#161616]">
+      <div className="work-media relative">
         <img
           {...common}
           sizes="(min-width: 1024px) 380px, 92vw"
-          className="h-full w-full object-cover object-[center_40%] transition-transform duration-500 group-hover:scale-[1.04]"
+          className="h-full w-full object-contain object-center p-3 transition-transform duration-500 group-hover:scale-[1.03]"
         />
-        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(22,22,22,0)_42%,#161616_100%)]" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-[linear-gradient(180deg,rgba(22,22,22,0)_0%,#161616_100%)]" />
       </div>
     );
   }
 
   return (
-    <div className="relative aspect-[3/4] overflow-hidden">
+    <div className="work-media relative">
       <img
         {...common}
         sizes="(min-width: 1024px) 380px, (min-width: 640px) 46vw, 92vw"
         className="h-full w-full object-cover object-[center_42%] transition-transform duration-500 group-hover:scale-[1.03]"
       />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-[linear-gradient(180deg,rgba(22,22,22,0)_0%,#161616_100%)]" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-[linear-gradient(180deg,rgba(22,22,22,0)_0%,#161616_100%)]" />
     </div>
   );
 }
@@ -86,21 +86,21 @@ export function PortfolioGrid({ showFilter = true }: { showFilter?: boolean }) {
           })}
         </div>
       ) : null}
-      <ul className={cn("grid gap-4 sm:grid-cols-2 lg:grid-cols-3", showFilter && "mt-8")}>
+      <ul className={cn("grid items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-3", showFilter && "mt-8")}>
         {items.map((item) => {
           const className =
-            "group block overflow-hidden rounded-2xl border border-line bg-[#161616] transition-[border-color,box-shadow] duration-200 hover:border-[#6B5B00] hover:shadow-[var(--shadow-card-active)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand";
+            "group flex h-full w-full flex-col overflow-hidden rounded-2xl border border-line bg-[#161616] transition-[border-color,box-shadow] duration-200 hover:border-[#6B5B00] hover:shadow-[var(--shadow-card-active)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand";
           const body = (
             <>
               <WorkMedia item={item} />
-              <div className="bg-paper-elevated p-4 max-md:pr-16">
+              <div className="flex flex-1 flex-col bg-paper-elevated p-4 max-md:pr-16">
                 <p className="font-mono text-[13px] text-brand">{item.kindLabel}</p>
                 <h3 className="mt-2 font-display text-xl font-bold text-ink">{item.title}</h3>
               </div>
             </>
           );
           return (
-            <li key={item.slug}>
+            <li key={item.slug} className="flex">
               {item.kind === "telegram" ? (
                 <a href={contacts.miniApp.href} target="_blank" rel="noreferrer" className={className}>
                   {body}

@@ -1,5 +1,16 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowUpRight, Headset, Play, Store, Timer } from "lucide-react";
+import {
+  ArrowUpRight,
+  Globe,
+  Headset,
+  Megaphone,
+  Play,
+  Send,
+  ShoppingCart,
+  Smartphone,
+  Store,
+  Timer,
+} from "lucide-react";
 import { FaqList } from "@/components/faq-list";
 import {
   IconInstagram,
@@ -20,6 +31,7 @@ import {
   formatFrom,
   hero,
   heroFacts,
+  heroLines,
   priceNotes,
   prices,
   services,
@@ -49,6 +61,8 @@ const quickNav = [
 ];
 
 const whyIcons = [Timer, Store, Headset, Play];
+
+const heroLineIcons = [Smartphone, Send, Globe, ShoppingCart, Megaphone];
 
 const contactRow = [
   { ...contacts.telegram, icon: IconTelegram },
@@ -89,8 +103,20 @@ function Home() {
         <div className="relative z-[1] mx-auto flex w-full max-w-6xl flex-1 flex-col px-4 pt-8 pb-8 md:grid md:flex-none md:grid-cols-[1.15fr_0.85fr] md:items-center md:gap-8 md:px-6 md:py-16">
           <div>
             <p className="font-mono text-[13px] font-medium text-brand">{site.domain}</p>
-            <h1 className="display-h1 mt-4 max-w-3xl">{hero.title}</h1>
-            <p className="mt-4 max-w-xl text-base text-ink-muted md:text-lg">{hero.subtitle}</p>
+            <h1 className="mt-4 flex max-w-xl flex-col gap-2.5 md:max-w-none md:gap-3">
+              {heroLines.map((line, index) => {
+                const Icon = heroLineIcons[index] ?? Smartphone;
+                return (
+                  <span key={line} className="hero-line flex items-start gap-3" style={{ animationDelay: `${index * 70}ms` }}>
+                    <span className="hero-mark" aria-hidden>
+                      <Icon strokeWidth={1.75} />
+                    </span>
+                    <span className="hero-line-text">{line}</span>
+                  </span>
+                );
+              })}
+            </h1>
+            <p className="mt-5 max-w-xl text-base text-ink-muted md:text-lg">{hero.subtitle}</p>
             <div className="mt-6 flex flex-col gap-3 sm:flex-row">
               <Button asChild size="lg">
                 <Link to="/" hash="zayavka">
@@ -153,7 +179,7 @@ function Home() {
               id={item.anchor}
               to={item.to}
               className={cn(
-                "flex min-h-48 scroll-mt-24 flex-col justify-between rounded-2xl border bg-paper-elevated p-5 shadow-[var(--shadow-border)] transition duration-200 hover:-translate-y-1 hover:border-[#6B5B00] hover:shadow-[var(--shadow-card-active)] max-md:pr-16",
+                "flex h-full min-h-48 scroll-mt-24 flex-col justify-between rounded-2xl border bg-paper-elevated p-5 shadow-[var(--shadow-border)] transition duration-200 hover:-translate-y-1 hover:border-[#6B5B00] hover:shadow-[var(--shadow-card-active)] max-md:pr-16",
                 item.id === "telegram" ? "border-[#6B5B00] shadow-[var(--shadow-card-active)]" : "border-line",
               )}
             >
@@ -214,7 +240,7 @@ function Home() {
             {why.map((item, index) => {
               const Icon = whyIcons[index] ?? Timer;
               return (
-                <li key={item.title} className="rounded-2xl border border-line bg-paper-elevated p-5 max-md:pr-16">
+                <li key={item.title} className="h-full rounded-2xl border border-line bg-paper-elevated p-5 max-md:pr-16">
                   <Icon className="size-6 text-brand" strokeWidth={1.75} aria-hidden />
                   <h3 className="mt-4 text-xl font-bold">{item.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-ink-muted">{item.body}</p>

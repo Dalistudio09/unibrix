@@ -19,7 +19,7 @@ export function PriceColumns() {
           return (
             <article
               key={group.id}
-              className="flex flex-col rounded-2xl border border-line bg-paper-elevated p-5 shadow-[var(--shadow-border)] max-md:pr-16"
+              className="flex h-full flex-col rounded-2xl border border-line bg-paper-elevated p-5 shadow-[var(--shadow-border)] max-md:pr-16"
             >
               <h3 className="font-display text-2xl font-bold">{group.label}</h3>
               <ul className="mt-5 flex flex-1 flex-col">

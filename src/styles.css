@@ -175,6 +175,81 @@
   animation: device-float 7s ease-in-out infinite alternate;
 }
 
+.work-media {
+  aspect-ratio: 3 / 4;
+  width: 100%;
+  flex: none;
+  overflow: hidden;
+}
+
+.hero-line {
+  animation: hero-line-in 640ms var(--ease-smooth-out) both;
+}
+
+.hero-mark {
+  display: flex;
+  width: 2.25rem;
+  height: 2.25rem;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.7rem;
+  background: #1c1700;
+  color: #ffc400;
+  box-shadow:
+    0 0 0 1px rgba(255, 196, 0, 0.38),
+    0 0 16px rgba(255, 196, 0, 0.22);
+}
+
+.hero-mark svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.hero-line-text {
+  padding-top: 0.35rem;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+@media (min-width: 768px) {
+  .hero-mark {
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 0.85rem;
+  }
+
+  .hero-mark svg {
+    width: 1.35rem;
+    height: 1.35rem;
+  }
+
+  .hero-line-text {
+    padding-top: 0.45rem;
+    font-size: 1.7rem;
+  }
+}
+
+@media (min-width: 1100px) {
+  .hero-line-text {
+    font-size: 1.95rem;
+  }
+}
+
+@keyframes hero-line-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 @keyframes device-float {
   from {
     transform: translateY(0);
@@ -219,7 +294,8 @@
     opacity: 1;
   }
 
-  .hero-float {
+  .hero-float,
+  .hero-line {
     animation: none;
   }
 }
