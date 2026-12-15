@@ -163,6 +163,27 @@
   background-color: color-mix(in srgb, var(--color-paper) 90%, transparent);
 }
 
+/* Cut-out devices sit on the page: contact shadow plus a faint neon rim. */
+.device-cast {
+  filter:
+    drop-shadow(0 22px 18px rgba(0, 0, 0, 0.58))
+    drop-shadow(0 3px 2px rgba(0, 0, 0, 0.45))
+    drop-shadow(0 0 16px rgba(255, 196, 0, 0.2));
+}
+
+.hero-float {
+  animation: device-float 7s ease-in-out infinite alternate;
+}
+
+@keyframes device-float {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-8px);
+  }
+}
+
 .reveal {
   opacity: 0;
   transform: translateY(18px);
@@ -196,5 +217,9 @@
   .hero-glow {
     animation: none;
     opacity: 1;
+  }
+
+  .hero-float {
+    animation: none;
   }
 }

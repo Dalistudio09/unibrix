@@ -128,15 +128,19 @@ function Home() {
               </ul>
             </nav>
           </div>
-          <div className="mt-6 flex min-h-0 flex-1 items-end justify-center md:mt-0 md:items-center">
-            <img
-              src="/hero-demo.webp"
-              alt="Mini App для салона красоты"
-              width={900}
-              height={1200}
-              fetchPriority="high"
-              className="max-h-[42vh] w-auto max-w-[230px] rounded-[20px] object-contain md:max-h-[70vh] md:max-w-[360px]"
-            />
+          <div className="mt-2 flex min-h-0 flex-1 items-end justify-center md:mt-0 md:items-center">
+            <div className="hero-float max-md:-mb-10">
+              <img
+                src="/hero-demo.webp"
+                srcSet="/hero-demo-sm.webp 355w, /hero-demo.webp 710w"
+                sizes="(min-width: 768px) 340px, 230px"
+                alt="Mini App для салона красоты"
+                width={710}
+                height={1638}
+                fetchPriority="high"
+                className="device-cast h-auto w-[min(64vw,230px)] max-h-[48vh] object-contain md:w-[300px] md:max-h-[68vh]"
+              />
+            </div>
           </div>
         </div>
       </section>
