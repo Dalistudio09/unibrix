@@ -10,7 +10,7 @@ import { saveLead } from "@/lib/leads";
 import { submitLead } from "@/lib/submit-lead";
 
 const field =
-  "flex h-11 w-full min-w-0 rounded-md border border-line bg-paper px-3.5 text-base text-ink outline-none focus-visible:border-brand";
+  "flex h-11 w-full min-w-0 rounded-md border border-line bg-paper-elevated px-3.5 text-base text-ink outline-none focus-visible:border-brand focus-visible:shadow-[0_0_0_3px_rgba(255,196,0,0.35)]";
 
 export function LeadForm() {
   const [name, setName] = useState("");
@@ -70,18 +70,18 @@ export function LeadForm() {
     <form onSubmit={onSubmit} className="grid gap-4 rounded-2xl border border-line bg-paper-elevated p-5 sm:p-7" noValidate>
       <div className="grid gap-2">
         <Label htmlFor="lead-name">{lead.fields.name.label}</Label>
-        <Input id="lead-name" value={name} onChange={(e) => setName(e.target.value)} placeholder={lead.fields.name.placeholder} autoComplete="name" />
+        <Input id="lead-name" name="name" value={name} onChange={(e) => setName(e.target.value)} placeholder={lead.fields.name.placeholder} autoComplete="name" />
         {errors.name ? <p className="text-sm text-danger">{errors.name}</p> : null}
       </div>
       <div className="grid gap-2">
         <Label htmlFor="lead-contact">{lead.fields.contact.label}</Label>
-        <Input id="lead-contact" value={contact} onChange={(e) => setContact(e.target.value)} placeholder={lead.fields.contact.placeholder} autoComplete="tel" />
+        <Input id="lead-contact" name="contact" value={contact} onChange={(e) => setContact(e.target.value)} placeholder={lead.fields.contact.placeholder} autoComplete="tel" />
         {errors.contact ? <p className="text-sm text-danger">{errors.contact}</p> : null}
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="grid gap-2">
           <Label htmlFor="lead-type">{lead.fields.project.label}</Label>
-          <select id="lead-type" className={field} value={projectType} onChange={(e) => setProjectType(e.target.value)}>
+          <select id="lead-type" name="projectType" autoComplete="off" className={field} value={projectType} onChange={(e) => setProjectType(e.target.value)}>
             <option value="">Выберите</option>
             {projectTypes.map((item) => (
               <option key={item}>{item}</option>
@@ -91,7 +91,7 @@ export function LeadForm() {
         </div>
         <div className="grid gap-2">
           <Label htmlFor="lead-budget">{lead.fields.budget.label}</Label>
-          <select id="lead-budget" className={field} value={budget} onChange={(e) => setBudget(e.target.value)}>
+          <select id="lead-budget" name="budget" autoComplete="off" className={field} value={budget} onChange={(e) => setBudget(e.target.value)}>
             <option value="">Выберите</option>
             {budgets.map((item) => (
               <option key={item}>{item}</option>
@@ -102,7 +102,7 @@ export function LeadForm() {
       </div>
       <div className="grid gap-2">
         <Label htmlFor="lead-comment">{lead.fields.comment.label}</Label>
-        <Textarea id="lead-comment" value={comment} onChange={(e) => setComment(e.target.value)} placeholder={lead.fields.comment.placeholder} rows={4} />
+        <Textarea id="lead-comment" name="comment" autoComplete="off" value={comment} onChange={(e) => setComment(e.target.value)} placeholder={lead.fields.comment.placeholder} rows={4} />
       </div>
       {submitError ? (
         <p className="text-sm text-danger" role="alert">
@@ -115,7 +115,7 @@ export function LeadForm() {
       <Button type="submit" size="lg" disabled={busy}>
         {busy ? lead.sending : lead.submit}
       </Button>
-      <p className="text-xs leading-relaxed text-ink-subtle">{lead.consent}</p>
+      <p className="text-[13px] leading-relaxed text-ink-subtle">{lead.consent}</p>
     </form>
   );
 }

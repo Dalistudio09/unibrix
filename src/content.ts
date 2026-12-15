@@ -5,7 +5,7 @@ export const locale: Locale = "ru";
 export const site = {
   name: "Unibrix",
   domain: "unibrix.ai",
-  url: "https://unibrix.ai",
+  url: "https://www.unibrix.ai",
   title: "Unibrix — приложения, Telegram-боты и сайты для бизнеса",
   description:
     "Студия цифровых решений для малого и среднего бизнеса. Мобильные приложения, Telegram-боты и Mini App, сайты. Алматы, Астана и удалённо. Запуск от 7 дней.",
@@ -50,35 +50,55 @@ export const nav = [
   { label: "Приложения", to: "/apps" as const },
   { label: "Telegram", to: "/telegram" as const },
   { label: "Сайты", to: "/websites" as const },
-  { label: "Портфолио", to: "/portfolio" as const },
+  { label: "Типы работ", to: "/portfolio" as const },
   { label: "Контакты", to: "/contacts" as const },
 ];
 
+export const heroLines = [
+  "Приложения Play Market / App Store",
+  "Telegram боты и mini app",
+  "Сайты личного бренда и компании",
+  "Интернет магазин со связкой 1С",
+  "Настройка рекламной кампании",
+] as const;
+
 export const hero = {
-  title: "Приложения, Telegram-боты и сайты для вашего бизнеса",
-  subtitle: "Запускаем от 7 дней. Под ваш бюджет и задачи",
+  title: heroLines.join(". "),
+  subtitle: "Запуск от 7 дней. Найдём решение под ваш бюджет и задачи.",
   primaryCta: "Обсудить проект",
   secondaryCta: "Попробовать демо",
 };
+
+export const heroFacts = [
+  "от 7 дней",
+  "Оплата этапами",
+  "Работаем по всему Казахстану",
+];
 
 export const services = [
   {
     id: "apps",
     to: "/apps" as const,
+    anchor: "prilozheniya",
     title: "Мобильные приложения",
     line: "Android и iOS: запись, доставка, лояльность и внутренние сервисы.",
+    priceId: "app",
   },
   {
     id: "telegram",
     to: "/telegram" as const,
+    anchor: "telegram",
     title: "Telegram-боты и Mini App",
     line: "Запись, магазин, анкета и аренда — клиент остаётся в Telegram.",
+    priceId: "bot-faq",
   },
   {
     id: "websites",
     to: "/websites" as const,
+    anchor: "sajty",
     title: "Сайты и интернет-магазины",
     line: "Лендинг, корпоративный сайт или витрина с заказом.",
+    priceId: "landing",
   },
 ];
 
@@ -99,58 +119,76 @@ export const portfolioFilters: { id: "all" | ProductKind; label: string }[] = [
 
 export const portfolio = [
   {
-    slug: "lumi",
-    name: "Lumi",
-    niche: "Салон красоты",
+    slug: "salon-mini-app",
+    title: "Mini App для салона красоты",
     kind: "telegram" as const,
     kindLabel: "Telegram Mini App",
     image: "/demos/lumi.webp",
-    alt: "Интерьер студии красоты",
+    imageSm: "/demos/lumi-sm.webp",
+    width: 1728,
+    height: 2304,
+    media: "scene" as const,
+    alt: "Mini App для салона красоты",
   },
   {
-    slug: "forge",
-    name: "Forge",
-    niche: "Барбершоп",
+    slug: "booking-bot",
+    title: "Бот записи",
     kind: "telegram" as const,
     kindLabel: "Telegram-бот",
     image: "/demos/forge.webp",
-    alt: "Кресло барбершопа",
+    imageSm: "/demos/forge-sm.webp",
+    width: 1728,
+    height: 2304,
+    media: "scene" as const,
+    alt: "Бот записи",
   },
   {
-    slug: "bloom",
-    name: "Bloom",
-    niche: "Цветочный магазин",
+    slug: "telegram-shop",
+    title: "Магазин в Telegram",
     kind: "telegram" as const,
     kindLabel: "Магазин в Telegram",
     image: "/demos/bloom.webp",
-    alt: "Букеты",
+    imageSm: "/demos/bloom-sm.webp",
+    width: 1728,
+    height: 2304,
+    media: "scene" as const,
+    alt: "Магазин в Telegram",
   },
   {
-    slug: "riel",
-    name: "Riel",
-    niche: "Аренда квартир и офисов",
+    slug: "rent",
+    title: "Аренда квартир и офисов в Telegram",
     kind: "telegram" as const,
     kindLabel: "Telegram Mini App",
     image: "/demos/riel.webp",
-    alt: "Гостиная квартиры",
+    imageSm: "/demos/riel-sm.webp",
+    width: 1728,
+    height: 2304,
+    media: "scene" as const,
+    alt: "Аренда квартир и офисов в Telegram",
   },
   {
-    slug: "nova",
-    name: "Nova",
-    niche: "Доставка еды",
+    slug: "delivery",
+    title: "Приложение доставки",
     kind: "apps" as const,
     kindLabel: "Приложение iOS и Android",
     image: "/portfolio/nova.webp",
-    alt: "Экран приложения доставки на телефоне",
+    imageSm: "/portfolio/nova-sm.webp",
+    width: 1468,
+    height: 1394,
+    media: "cutout" as const,
+    alt: "Приложение доставки",
   },
   {
-    slug: "atelier",
-    name: "Atelier",
-    niche: "Студия услуг",
+    slug: "corporate",
+    title: "Корпоративный сайт",
     kind: "sites" as const,
     kindLabel: "Корпоративный сайт",
     image: "/portfolio/atelier.webp",
-    alt: "Сайт на экране ноутбука",
+    imageSm: "/portfolio/atelier-sm.webp",
+    width: 2304,
+    height: 1728,
+    media: "cover" as const,
+    alt: "Корпоративный сайт",
   },
 ];
 
@@ -317,11 +355,10 @@ export const pages = {
   },
   portfolio: {
     path: "/portfolio",
-    seoTitle: "Портфолио Unibrix — приложения, боты и сайты",
+    seoTitle: "Типы работ Unibrix — приложения, боты и сайты",
     seoDescription:
       "Примеры продуктов для салонов, магазинов, доставки и аренды. Фильтр по типу: приложения, Telegram, сайты.",
-    h1: "Портфолио",
-    intro: "Шесть запусков. Фильтр по типу продукта — без лишних историй.",
+    h1: "Типы работ",
   },
   contacts: {
     path: "/contacts",

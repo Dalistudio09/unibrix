@@ -8,9 +8,8 @@ type LogoProps = {
 };
 
 export function Logo({ tone = "on-light", className }: LogoProps) {
-  const mark = tone === "on-dark" ? "/brand/mark-light.png" : "/brand/mark.png";
-  const word =
-    tone === "on-dark" ? "/brand/wordmark-light.png" : "/brand/wordmark.png";
+  const mark = tone === "on-dark" ? "/brand/mark-light-by.png" : "/brand/mark-by.png";
+  const word = tone === "on-dark" ? "/brand/wordmark-light-by.png" : "/brand/wordmark-by.png";
 
   return (
     <Link

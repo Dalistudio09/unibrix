@@ -17,7 +17,7 @@ const items = [
 
 export function Footer() {
   return (
-    <footer className="border-t border-line bg-paper">
+    <footer className="border-t border-[#6B5B00] bg-navy">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <Logo tone="on-dark" />
@@ -56,7 +56,7 @@ export function Footer() {
         </div>
       </div>
       <div className="border-t border-line">
-        <p className="mx-auto max-w-6xl px-4 py-5 text-xs text-ink-subtle sm:px-6">{footer.rights}</p>
+        <p className="mx-auto max-w-6xl px-4 py-5 text-[13px] text-ink-subtle sm:px-6">{footer.rights}</p>
       </div>
     </footer>
   );
