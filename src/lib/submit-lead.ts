@@ -1,12 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
+import { deliverLead, type LeadPayload } from "@/lib/deliver-lead";
 
-export type LeadPayload = {
-  name: string;
-  contact: string;
-  projectType: string;
-  budget: string;
-  comment: string;
-};
+export type { LeadPayload };
 
 function clean(value: unknown, max: number): string {
   return String(value ?? "")
@@ -29,43 +24,6 @@ export const submitLead = createServerFn({ method: "POST" })
     return { name, contact, projectType, budget, comment };
   })
   .handler(async ({ data }) => {
-    const token = process.env.TELEGRAM_BOT_TOKEN?.trim();
-    const chatId = (
-      process.env.TELEGRAM_CHAT_ID ||
-      process.env.ADMIN_TELEGRAM_ID ||
-      ""
-    ).trim();
-
-    if (!token || !chatId) {
-      console.error("[lead] TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID is not set");
-      return { ok: true, delivered: false };
-    }
-
-    const text = [
-      "Новая заявка с Unibrix.ai",
-      "",
-      `Имя: ${data.name}`,
-      `Контакт: ${data.contact}`,
-      `Тип: ${data.projectType}`,
-      `Бюджет: ${data.budget}`,
-      data.comment ? `Комментарий: ${data.comment}` : "Комментарий: —",
-    ].join("\n");
-
-    const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({
-        chat_id: chatId,
-        text,
-        disable_web_page_preview: true,
-      }),
-    });
-
-    if (!res.ok) {
-      const body = await res.text().catch(() => "");
-      console.error("[lead] telegram send failed", res.status, body.slice(0, 200));
-      throw new Error("telegram");
-    }
-
+    await deliverLead(data);
     return { ok: true, delivered: true };
   });

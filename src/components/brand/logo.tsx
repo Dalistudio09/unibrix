@@ -5,11 +5,12 @@ import { site } from "@/content";
 type LogoProps = {
   tone?: "on-light" | "on-dark";
   className?: string;
+  priority?: boolean;
 };
 
-export function Logo({ tone = "on-light", className }: LogoProps) {
-  const mark = tone === "on-dark" ? "/brand/mark-light-by.png" : "/brand/mark-by.png";
-  const word = tone === "on-dark" ? "/brand/wordmark-light-by.png" : "/brand/wordmark-by.png";
+export function Logo({ tone = "on-light", className, priority = false }: LogoProps) {
+  const mark = tone === "on-dark" ? "/brand/mark-light-by.webp" : "/brand/mark-by.webp";
+  const word = tone === "on-dark" ? "/brand/wordmark-light-by.webp" : "/brand/wordmark-by.webp";
 
   return (
     <Link
@@ -23,18 +24,22 @@ export function Logo({ tone = "on-light", className }: LogoProps) {
       <img
         src={mark}
         alt=""
-        width={64}
-        height={60}
+        width={192}
+        height={180}
         className="h-9 w-auto shrink-0"
         draggable={false}
+        decoding="async"
+        fetchPriority={priority ? "high" : "low"}
       />
       <img
         src={word}
         alt={site.name}
-        width={200}
-        height={56}
+        width={340}
+        height={96}
         className="h-5 w-auto max-w-[42vw] sm:h-6"
         draggable={false}
+        decoding="async"
+        fetchPriority={priority ? "high" : "low"}
       />
     </Link>
   );
