@@ -6,7 +6,7 @@ import {
   IconTelegram,
   IconWhatsApp,
 } from "@/components/brand/social-icons";
-import { contacts, footer, nav } from "@/content";
+import { contacts, footer, legalNav, nav } from "@/content";
 
 const items = [
   { ...contacts.telegram, icon: IconTelegram },
@@ -34,6 +34,11 @@ export function Footer() {
                 </Link>
               </li>
             ))}
+            <li>
+              <Link to="/about" className="inline-flex min-h-10 items-center text-sm text-ink-muted hover:text-ink">
+                О нас
+              </Link>
+            </li>
           </ul>
         </div>
         <div className="lg:col-span-4">
@@ -56,7 +61,20 @@ export function Footer() {
         </div>
       </div>
       <div className="border-t border-line">
-        <p className="mx-auto max-w-6xl px-4 py-5 text-[13px] text-ink-subtle sm:px-6">{footer.rights}</p>
+        <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+          <p className="text-[13px] text-ink-subtle">{footer.rights}</p>
+          <nav aria-label="Правовая информация">
+            <ul className="flex flex-wrap gap-x-4 gap-y-1">
+              {legalNav.map((item) => (
+                <li key={item.to}>
+                  <Link to={item.to} className="inline-flex min-h-10 items-center text-[13px] text-ink-subtle hover:text-ink">
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
       </div>
     </footer>
   );
