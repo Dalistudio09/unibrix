@@ -7,7 +7,11 @@
     { "source": "/demo/lumi", "destination": "/portfolio", "statusCode": 301 },
     { "source": "/demo/lumi/", "destination": "/portfolio", "statusCode": 301 },
     { "source": "/zayavka", "destination": "/#zayavka", "statusCode": 301 },
-    { "source": "/zayavka/", "destination": "/#zayavka", "statusCode": 301 }
+    { "source": "/zayavka/", "destination": "/#zayavka", "statusCode": 301 },
+    { "source": "/policy", "destination": "/privacy", "statusCode": 301 },
+    { "source": "/policy/", "destination": "/privacy", "statusCode": 301 },
+    { "source": "/offer", "destination": "/terms", "statusCode": 301 },
+    { "source": "/offer/", "destination": "/terms", "statusCode": 301 }
   ],
   "headers": [
     {

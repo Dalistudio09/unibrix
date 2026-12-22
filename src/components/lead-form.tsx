@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from "react";
+import { Link } from "@tanstack/react-router";
 import { Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -115,7 +116,17 @@ export function LeadForm() {
       <Button type="submit" size="lg" disabled={busy}>
         {busy ? lead.sending : lead.submit}
       </Button>
-      <p className="text-[13px] leading-relaxed text-ink-subtle">{lead.consent}</p>
+      <p className="text-[13px] leading-relaxed text-ink-subtle">
+        Нажимая кнопку, вы соглашаетесь с{" "}
+        <Link to="/privacy" className="underline hover:text-ink">
+          Политикой конфиденциальности
+        </Link>{" "}
+        и{" "}
+        <Link to="/terms" className="underline hover:text-ink">
+          Условиями использования
+        </Link>
+        .
+      </p>
     </form>
   );
 }

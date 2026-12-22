@@ -19,4 +19,8 @@ export const LEGACY_REDIRECTS = {
   "/demo/lumi/": "/portfolio",
   "/zayavka": "/#zayavka",
   "/zayavka/": "/#zayavka",
+  "/policy": "/privacy",
+  "/policy/": "/privacy",
+  "/offer": "/terms",
+  "/offer/": "/terms",
 } as const;

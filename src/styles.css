@@ -272,6 +272,10 @@
   transform: none;
 }
 
+.legal-copy a {
+  text-underline-offset: 3px;
+}
+
 @media (max-width: 767px) {
   .dock-safe {
     padding-right: 72px;
