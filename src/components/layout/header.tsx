@@ -25,7 +25,7 @@ export function Header() {
   return (
     <header className="site-header sticky top-0 z-40 border-b border-line backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
-        <Logo tone="on-dark" />
+        <Logo tone="on-dark" priority />
         <nav className="hidden items-center gap-1 lg:flex" aria-label="Основное">
           {nav.map((item) => (
             <Link

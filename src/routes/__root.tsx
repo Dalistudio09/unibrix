@@ -1,10 +1,6 @@
 import { createRootRoute, HeadContent, Outlet, Scripts } from "@tanstack/react-router";
-import { AuthProvider } from "@/lib/auth/provider";
 import { SiteShell } from "@/components/layout/site-shell";
 import appCss from "../styles.css?url";
-
-const FONTS =
-  "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Manrope:wght@400;500;600;700&family=Onest:wght@700;800&display=swap";
 
 export const Route = createRootRoute({
   head: () => ({
@@ -19,9 +15,40 @@ export const Route = createRootRoute({
       { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
       { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
       { rel: "manifest", href: "/site.webmanifest" },
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: FONTS },
+      {
+        rel: "preload",
+        href: "/fonts/manrope-cyrillic.woff2",
+        as: "font",
+        type: "font/woff2",
+        crossOrigin: "anonymous",
+      },
+      {
+        rel: "preload",
+        href: "/fonts/manrope-latin.woff2",
+        as: "font",
+        type: "font/woff2",
+        crossOrigin: "anonymous",
+      },
+      {
+        rel: "preload",
+        href: "/fonts/onest-cyrillic.woff2",
+        as: "font",
+        type: "font/woff2",
+        crossOrigin: "anonymous",
+      },
+      {
+        rel: "preload",
+        href: "/brand/mark-light-by.webp",
+        as: "image",
+        type: "image/webp",
+      },
+      {
+        rel: "preload",
+        href: "/brand/wordmark-light-by.webp",
+        as: "image",
+        type: "image/webp",
+      },
+      { rel: "stylesheet", href: "/fonts/fonts.css" },
       { rel: "stylesheet", href: appCss },
     ],
   }),
@@ -40,7 +67,7 @@ function RootShell({ children }: { children: React.ReactNode }) {
         <HeadContent />
       </head>
       <body>
-        <AuthProvider>{children}</AuthProvider>
+        {children}
         <Scripts />
       </body>
     </html>
